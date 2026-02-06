@@ -24,7 +24,7 @@ export default function ArticleCard({ article }: ArticleCardProps) {
   };
 
   return (
-    <div className="bg-gray-800 border border-gray-700 rounded-lg p-4 sm:p-6 hover:border-blue-500 transition-all hover:shadow-lg">
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-xl p-4 sm:p-6 hover:border-blue-500 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
       <div className="flex items-start justify-between mb-3">
         <div className="flex-1">
           <h3 className="text-base sm:text-lg font-semibold text-white mb-2 line-clamp-2">

@@ -92,3 +92,17 @@ export interface ChatResponse {
   answer: string;
   sources: ChatSource[];
 }
+
+export interface AVLocation {
+  id: string;
+  city: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+  status: 'operational' | 'testing' | 'planned' | 'suspended';
+  companies: string[];
+  launch_date: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}

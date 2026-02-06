@@ -11,6 +11,7 @@ import type {
   SourceMetric,
   Sentiment,
   ChatResponse,
+  AVLocation,
 } from "./types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
@@ -81,6 +82,12 @@ export const api = {
   // Regulatory
   getRegulatoryInsights: (limit = 10, days = 30) =>
     fetchAPI<Article[]>(`/api/regulatory?limit=${limit}&days=${days}`),
+
+  // AV Locations
+  getLocations: (status?: string) => {
+    const params = status ? `?status=${status}` : '';
+    return fetchAPI<AVLocation[]>(`/api/locations${params}`);
+  },
 
   // AI Chat
   chat: async (question: string): Promise<ChatResponse> => {

@@ -18,9 +18,38 @@ export default async function Home() {
     return (
       <div className="p-4 sm:p-6 lg:p-8">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-6 sm:mb-8">
-            Dashboard Overview
-          </h1>
+          {/* Hero Section */}
+          <div className="relative overflow-hidden rounded-2xl mb-8 sm:mb-10">
+            <div 
+              className="absolute inset-0 sm:bg-cover sm:bg-right"
+              style={{ backgroundImage: 'url(/assets/av-hero2.png)' }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-gray-900/95 via-gray-900/80 to-transparent"></div>
+            </div>
+            <div className="relative z-10 px-6 sm:px-10 py-12 sm:py-16 lg:py-20">
+              <div className="max-w-2xl">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+                  Track the Future of
+                  <span className="block mt-2 bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                    Autonomous Vehicles
+                  </span>
+                </h1>
+                <p className="text-base sm:text-lg text-gray-300 mb-6">
+                  Real-time insights into the AV industry - tracking companies, locations, and breakthrough innovations as they happen.
+                </p>
+                <div className="flex flex-wrap gap-4 text-sm sm:text-base">
+                  <div className="flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 rounded-lg px-4 py-2">
+                    <Sparkles className="w-5 h-5 text-blue-400" />
+                    <span className="text-white font-medium">AI-Powered Analysis</span>
+                  </div>
+                  <div className="flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg px-4 py-2">
+                    <TrendingUp className="w-5 h-5 text-cyan-400" />
+                    <span className="text-white font-medium">Live Industry Trends</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
@@ -57,7 +86,7 @@ export default async function Home() {
 
           {/* Featured Articles */}
           <div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-white mb-4 sm:mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] mb-4 sm:mb-6">
               Featured Articles
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">

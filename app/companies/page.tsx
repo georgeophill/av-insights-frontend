@@ -19,20 +19,32 @@ export default async function CompaniesPage() {
     return (
       <div className="p-4 sm:p-6 lg:p-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-3 mb-4 sm:mb-6">
-            <Building2 className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400" />
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">Companies</h1>
+          {/* Hero Section */}
+          <div className="relative overflow-hidden rounded-2xl mb-8" style={{ height: "22rem" }}>
+            <div 
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: 'url(/assets/tesWaymo.jpg)' }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-gray-900/95 via-gray-900/85 to-gray-900/70"></div>
+            </div>
+            <div className="relative z-10 px-6 sm:px-10 py-10 sm:py-14">
+              <div className="flex items-center gap-3 mb-3">
+                <Building2 className="w-7 h-7 sm:w-9 sm:h-9 text-blue-400" />
+                <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                  Companies
+                </h1>
+              </div>
+              <p className="text-sm sm:text-base text-gray-300 max-w-2xl">
+                Track the most mentioned companies in autonomous vehicle news and their momentum.
+              </p>
+            </div>
           </div>
-
-          <p className="text-sm sm:text-base text-gray-400 mb-6 sm:mb-8">
-            Track the most mentioned companies in autonomous vehicle news and their momentum.
-          </p>
 
           {/* Momentum Leaders */}
           <div className="mb-8 sm:mb-12">
             <div className="flex items-center gap-2 mb-4 sm:mb-6">
               <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-green-400" />
-              <h2 className="text-xl sm:text-2xl font-semibold text-white">
+              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
                 Momentum Leaders
               </h2>
             </div>
@@ -54,7 +66,7 @@ export default async function CompaniesPage() {
 
           {/* All Companies Leaderboard */}
           <div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-white mb-4 sm:mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] mb-4 sm:mb-6">
               All Companies
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">

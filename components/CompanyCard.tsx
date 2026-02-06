@@ -22,7 +22,7 @@ export default function CompanyCard({ company, rank, showMomentum, momentum }: C
   };
 
   return (
-    <div className="bg-gray-800 border border-gray-700 rounded-lg p-3 sm:p-4 hover:border-blue-500 transition-colors">
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-xl p-3 sm:p-4 hover:border-blue-500 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3 sm:gap-4 flex-1">
           <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-blue-500/10 rounded-lg">

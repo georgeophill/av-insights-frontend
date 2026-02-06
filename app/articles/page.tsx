@@ -49,7 +49,7 @@ export default function ArticlesPage() {
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center gap-3 mb-4 sm:mb-6">
           <Newspaper className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400" />
-          <h1 className="text-2xl sm:text-3xl font-bold text-white">Articles</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">Articles</h1>
         </div>
 
         {/* Search Bar */}
@@ -108,7 +108,7 @@ export default function ArticlesPage() {
         <div className="bg-gray-800 border border-gray-700 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8">
           <div className="flex items-center gap-2 mb-4">
             <Filter className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
-            <h2 className="text-base sm:text-lg font-semibold text-white">Filters</h2>
+            <h2 className="text-base sm:text-lg font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">Filters</h2>
             {searchQuery && (
               <span className="text-xs text-gray-500">(disabled during search)</span>
             )}
@@ -195,7 +195,7 @@ export default function ArticlesPage() {
         {!loading && !error && articles.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-4 sm:mb-6">
-              <h2 className="text-lg sm:text-xl font-semibold text-white">
+              <h2 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
                 {articles.length} {articles.length === 1 ? 'article' : 'articles'} found
               </h2>
             </div>

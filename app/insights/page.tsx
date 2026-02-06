@@ -18,7 +18,7 @@ export default async function InsightsPage() {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-3 mb-4 sm:mb-6">
             <Lightbulb className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400" />
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">Insights</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">Insights</h1>
           </div>
 
           <p className="text-sm sm:text-base text-gray-400 mb-6 sm:mb-8">
@@ -27,7 +27,7 @@ export default async function InsightsPage() {
 
           {/* Trending Themes */}
           <div className="mb-8 sm:mb-12">
-            <h2 className="text-xl sm:text-2xl font-semibold text-white mb-4 sm:mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] mb-4 sm:mb-6">
               Trending Themes
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
@@ -41,7 +41,7 @@ export default async function InsightsPage() {
           <div className="mb-8 sm:mb-12">
             <div className="flex items-center gap-2 mb-4 sm:mb-6">
               <Scale className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400" />
-              <h2 className="text-xl sm:text-2xl font-semibold text-white">
+              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
                 Regulatory Updates
               </h2>
             </div>
@@ -59,7 +59,7 @@ export default async function InsightsPage() {
           <div>
             <div className="flex items-center gap-2 mb-4 sm:mb-6">
               <NewspaperIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
-              <h2 className="text-xl sm:text-2xl font-semibold text-white">
+              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
                 Source Performance
               </h2>
             </div>

@@ -7,6 +7,7 @@ import {
   Building2,
   FileText,
   TrendingUp,
+  MapPin,
   Menu,
   X,
 } from "lucide-react";
@@ -16,6 +17,7 @@ const navigation = [
   { name: "Overview", href: "/", icon: LayoutDashboard },
   { name: "Companies", href: "/companies", icon: Building2 },
   { name: "Articles", href: "/articles", icon: FileText },
+  { name: "Locations", href: "/locations", icon: MapPin },
   { name: "Insights", href: "/insights", icon: TrendingUp },
 ];
 
@@ -65,11 +67,11 @@ export function Navigation() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`
                     flex items-center gap-3 px-4 py-3 rounded-lg
-                    transition-colors duration-150
+                    transition-colors duration-100
                     ${
                       isActive
-                        ? "bg-blue-600 text-white"
-                        : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                        ? "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-500/30"
+                        : "text-gray-300 hover:bg-gray-800 hover:text-white active:scale-95"
                     }
                   `}
                 >

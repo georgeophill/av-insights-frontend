@@ -9,8 +9,8 @@ interface ActivityChartProps {
 
 export default function ActivityChart({ data }: ActivityChartProps) {
   return (
-    <div className="bg-gray-800 border border-gray-700 rounded-lg p-4 sm:p-6">
-      <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 sm:mb-6">Activity Timeline</h3>
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-xl p-4 sm:p-6 hover:border-blue-500/50 transition-all duration-300">
+      <h3 className="text-lg sm:text-xl font-semibold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-4 sm:mb-6">Activity Timeline</h3>
       <ResponsiveContainer width="100%" height={250}>
         <LineChart data={data}>
           <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
