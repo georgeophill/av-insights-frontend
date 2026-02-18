@@ -106,3 +106,81 @@ export interface AVLocation {
   created_at: string;
   updated_at: string;
 }
+
+// Investment Data Types
+
+export interface AVCompany {
+  id: string;
+  name: string;
+  ticker: string | null;
+  exchange: string | null;
+  is_public: boolean;
+  sector: string | null;
+  market_cap: number | null;
+  description: string | null;
+  website: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StockPrice {
+  id: string;
+  company_id: string;
+  ticker: string;
+  date: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+  adj_close: number;
+  av_companies?: {
+    name: string;
+    sector: string | null;
+  };
+}
+
+export interface StockPerformance {
+  ticker: string;
+  name: string;
+  sector: string | null;
+  startPrice: string;
+  endPrice: string;
+  returns: string;
+  volatility: string;
+  dataPoints: number;
+}
+
+export interface CompanyMetric {
+  id: string;
+  company_id: string;
+  date: string;
+  market_cap: number | null;
+  pe_ratio: number | null;
+  price_to_book: number | null;
+  dividend_yield: number | null;
+  beta: number | null;
+  fifty_two_week_high: number | null;
+  fifty_two_week_low: number | null;
+  avg_volume_30d: number | null;
+  av_companies?: {
+    name: string;
+    ticker: string;
+    sector: string | null;
+  };
+}
+
+export interface SentimentCorrelation {
+  company: string;
+  ticker: string;
+  totalMentions: number;
+  avgSentiment: string | null;
+}
+
+export interface InvestmentDashboard {
+  topPerformers: StockPerformance[];
+  businessNews: Article[];
+  companyMetrics: CompanyMetric[];
+  sentiment: SentimentCorrelation[];
+  period: string;
+}

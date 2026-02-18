@@ -12,6 +12,12 @@ import type {
   Sentiment,
   ChatResponse,
   AVLocation,
+  AVCompany,
+  StockPrice,
+  StockPerformance,
+  CompanyMetric,
+  SentimentCorrelation,
+  InvestmentDashboard,
 } from "./types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
@@ -103,4 +109,33 @@ export const api = {
     }
     return response.json();
   },
+
+  // Investment APIs
+  getInvestmentDashboard: (days = 7) =>
+    fetchAPI<InvestmentDashboard>(`/api/investment/dashboard?days=${days}`),
+
+  getAVCompanies: (publicOnly = false, sector?: string) => {
+    const params = new URLSearchParams();
+    if (publicOnly) params.append('publicOnly', 'true');
+    if (sector) params.append('sector', sector);
+    return fetchAPI<AVCompany[]>(`/api/investment/companies?${params}`);
+  },
+
+  getLatestStockPrices: (limit = 50) =>
+    fetchAPI<StockPrice[]>(`/api/investment/stocks/latest?limit=${limit}`),
+
+  getStockHistory: (ticker: string, days = 30) =>
+    fetchAPI<StockPrice[]>(`/api/investment/stocks/${ticker}/history?days=${days}`),
+
+  getStockPerformance: (days = 30, limit = 20) =>
+    fetchAPI<StockPerformance[]>(`/api/investment/stocks/performance?days=${days}&limit=${limit}`),
+
+  getCompanyMetrics: (limit = 20) =>
+    fetchAPI<CompanyMetric[]>(`/api/investment/metrics?limit=${limit}`),
+
+  getSentimentCorrelation: (days = 30, minMentions = 5) =>
+    fetchAPI<SentimentCorrelation[]>(`/api/investment/sentiment-correlation?days=${days}&minMentions=${minMentions}`),
+
+  getBusinessNews: (limit = 20, days = 7) =>
+    fetchAPI<Article[]>(`/api/investment/business-news?limit=${limit}&days=${days}`),
 };
