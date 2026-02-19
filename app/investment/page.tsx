@@ -1,6 +1,7 @@
 import { TrendingUp, TrendingDown, DollarSign, BarChart3, Newspaper } from 'lucide-react';
 import { api } from '@/lib/api';
 import type { StockPerformance, Article } from '@/lib/types';
+import StockPerformanceChart from '@/components/StockPerformanceChart';
 
 export const dynamic = 'force-dynamic';
 
@@ -122,14 +123,25 @@ function BusinessNewsCard({ article }: BusinessNewsCardProps) {
 
 export default async function InvestmentPage() {
   try {
-    const [dashboard30d, dashboard7d] = await Promise.all([
+    const [dashboard30d, dashboard7d, companies] = await Promise.all([
       api.getInvestmentDashboard(30),
       api.getInvestmentDashboard(7),
+      api.getAVCompanies(true), // publicOnly = true
     ]);
 
     // Separate gainers and losers
     const gainers = dashboard30d.topPerformers.filter(s => parseFloat(s.returns) >= 0).slice(0, 10);
     const losers = dashboard30d.topPerformers.filter(s => parseFloat(s.returns) < 0).slice(-10).reverse();
+
+    // Format companies for chart
+    const chartCompanies = companies
+      .filter(c => c.ticker) // Only companies with tickers
+      .map(c => ({
+        ticker: c.ticker!,
+        name: c.name,
+        color: '', // Will be assigned by the chart component
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
 
     return (
       <div className="p-4 sm:p-6 lg:p-8">
@@ -142,6 +154,11 @@ export default async function InvestmentPage() {
             <p className="text-gray-400">
               Real-time stock performance and market insights for AV industry companies
             </p>
+          </div>
+
+          {/* Interactive Performance Chart */}
+          <div className="mb-8">
+            <StockPerformanceChart initialCompanies={chartCompanies} />
           </div>
 
           {/* Stats Overview */}
