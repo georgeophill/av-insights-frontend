@@ -22,41 +22,11 @@ export default async function InsightsPage() {
           </div>
 
           <p className="text-sm sm:text-base text-gray-400 mb-6 sm:mb-8">
-            Discover trending themes, regulatory developments, and source performance metrics.
+            Discover source performance metrics, regulatory developments, and trending themes.
           </p>
 
-          {/* Trending Themes */}
-          <div className="mb-8 sm:mb-12">
-            <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] mb-4 sm:mb-6">
-              Trending Themes
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {themes.map((theme, idx) => (
-                <ThemeCard key={theme.theme} theme={theme} rank={idx + 1} />
-              ))}
-            </div>
-          </div>
-
-          {/* Regulatory Insights */}
-          <div className="mb-8 sm:mb-12">
-            <div className="flex items-center gap-2 mb-4 sm:mb-6">
-              <Scale className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400" />
-              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
-                Regulatory Updates
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-gray-400 mb-4">
-              Recent articles with regulatory relevance
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {regulatory.map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))}
-            </div>
-          </div>
-
           {/* Source Performance */}
-          <div>
+          <div className="mb-8 sm:mb-12">
             <div className="flex items-center gap-2 mb-4 sm:mb-6">
               <NewspaperIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
               <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
@@ -114,6 +84,36 @@ export default async function InsightsPage() {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+
+          {/* Regulatory Insights */}
+          <div className="mb-8 sm:mb-12">
+            <div className="flex items-center gap-2 mb-4 sm:mb-6">
+              <Scale className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400" />
+              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]">
+                Regulatory Updates
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-gray-400 mb-4">
+              Recent articles with regulatory relevance
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {regulatory.map((article) => (
+                <ArticleCard key={article.id} article={article} />
+              ))}
+            </div>
+          </div>
+
+          {/* Trending Themes */}
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] mb-4 sm:mb-6">
+              Trending Themes
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              {themes.map((theme, idx) => (
+                <ThemeCard key={theme.theme} theme={theme} rank={idx + 1} />
+              ))}
             </div>
           </div>
         </div>

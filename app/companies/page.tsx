@@ -13,7 +13,7 @@ export default async function CompaniesPage() {
 
     // Create a momentum map for easy lookup
     const momentumMap = new Map(
-      momentum.map(m => [m.company, m.change])
+      momentum.map(m => [m.company.toLowerCase(), m.change])
     );
 
     return (
@@ -48,6 +48,9 @@ export default async function CompaniesPage() {
                 Momentum Leaders
               </h2>
             </div>
+            <p className="text-xs sm:text-sm text-gray-400 mb-4">
+              Rising this week: mentions in the last 7 days, compared with the 7 days before
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {momentum
                 .filter(m => m.change > 0)
@@ -69,6 +72,9 @@ export default async function CompaniesPage() {
             <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-blue-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.3)] mb-4 sm:mb-6">
               All Companies
             </h2>
+            <p className="text-xs sm:text-sm text-gray-400 mb-4">
+              Most mentioned in the last 30 days (arrows show the change over the last 7 days)
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {companies.map((company, idx) => (
                 <CompanyCard
@@ -76,7 +82,7 @@ export default async function CompaniesPage() {
                   company={company}
                   rank={idx + 1}
                   showMomentum
-                  momentum={momentumMap.get(company.name)}
+                  momentum={momentumMap.get(company.name.toLowerCase())}
                 />
               ))}
             </div>
