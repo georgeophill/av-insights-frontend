@@ -19,8 +19,8 @@ const navigation = [
   { name: "Companies", href: "/companies", icon: Building2 },
   { name: "Articles", href: "/articles", icon: FileText },
   { name: "Locations", href: "/locations", icon: MapPin },
-  { name: "Investment", href: "/investment", icon: DollarSign },
   { name: "Insights", href: "/insights", icon: TrendingUp },
+  { name: "Investment", href: "/investment", icon: DollarSign },
 ];
 
 export function Navigation() {

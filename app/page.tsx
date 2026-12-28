@@ -57,7 +57,7 @@ export default async function Home() {
               title="AV-Relevant"
               value={stats.avRelevant}
               icon={Newspaper}
-              subtitle="Articles analyzed"
+              subtitle="Kept after AI filtering"
             />
             <StatCard
               title="Recent Activity"
@@ -75,7 +75,7 @@ export default async function Home() {
               title="Total Processed"
               value={stats.totalProcessed}
               icon={Building2}
-              subtitle="All articles"
+              subtitle="Screened, including filtered out"
             />
           </div>
 
